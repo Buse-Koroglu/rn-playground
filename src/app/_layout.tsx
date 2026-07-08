@@ -1,5 +1,10 @@
-import { Stack } from "expo-router";
+import { FavoritesProvider } from "@/context/FavoritesContext";
+import { Slot } from "expo-router";
 
 export default function RootLayout() {
-  return <Stack />;
+  return (
+    <FavoritesProvider>
+      <Slot />
+    </FavoritesProvider>
+  );
 }
