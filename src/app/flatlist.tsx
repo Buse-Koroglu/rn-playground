@@ -1,12 +1,20 @@
 import NewsCard from "@/components/NewsCard";
+import { useRouter } from "expo-router";
 import { useState } from "react";
-import { FlatList, RefreshControl, Text, View } from "react-native";
+import {
+  FlatList,
+  RefreshControl,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MOCK_NEWS } from "../../constants/data";
 
 const flatlist = () => {
   const [newsData, setNewsData] = useState(MOCK_NEWS);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const router = useRouter();
 
   const onRefresh = () => {
     setIsRefreshing(true);
@@ -44,11 +52,21 @@ const flatlist = () => {
           )}
           data={newsData}
           renderItem={({ item }) => (
-            <NewsCard
-              title={item.title}
-              date={item.date}
-              imageURL={item.imageURL}
-            />
+            <TouchableOpacity
+              onPress={() => {
+                router.push({
+                  pathname: "/webview",
+                  params: { url: item.imageURL, title: item.title },
+                });
+              }}
+              activeOpacity={0.7}
+            >
+              <NewsCard
+                title={item.title}
+                date={item.date}
+                imageURL={item.imageURL}
+              />
+            </TouchableOpacity>
           )}
           keyExtractor={(item) => item.id}
           refreshControl={
