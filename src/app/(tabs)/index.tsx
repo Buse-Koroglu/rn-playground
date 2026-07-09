@@ -77,19 +77,6 @@ export default function Index() {
           style={styles.button}
           onPress={() =>
             router.push({
-              pathname: "/storage",
-            })
-          }
-        >
-          <Text>Storage</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View>
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() =>
-            router.push({
               pathname: "/keyboard",
             })
           }
